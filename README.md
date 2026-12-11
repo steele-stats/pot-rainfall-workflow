@@ -1,6 +1,9 @@
 # POT Rainfall Return-Level Workflow
 
-> **Commercial-license notice:** Copyright © 2026 Joel Steele. Non-commercial use of the documentation and reference source code is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Commercial use—including integration into a sold product or service, internal use by a for-profit entity, or paid consulting based on these works—requires a separate written commercial license from the copyright holder. See [LICENSE.md](LICENSE.md).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25101616.svg)](https://doi.org/10.5281/zenodo.25101616)
+
+> **Commercial-license notice:** ...
+> **Commercial-license notice:** Copyright © 2026 Joel (Mike) Steele. Non-commercial use of the documentation and reference source code is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Commercial use—including integration into a sold product or service, internal use by a for-profit entity, or paid consulting based on these works—requires a separate written commercial license from the copyright holder. See [LICENSE.md](LICENSE.md).
 
 ## Overview
 
