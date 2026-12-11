@@ -5,6 +5,11 @@
 > **Commercial-license notice:**
 > **Commercial-license notice:** Copyright © 2026 Joel (Mike) Steele. Non-commercial use of the documentation and reference source code is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Commercial use—including integration into a sold product or service, internal use by a for-profit entity, or paid consulting based on these works—requires a separate written commercial license from the copyright holder. See [LICENSE.md](LICENSE.md).
 
+## Citation
+
+If you use this workflow, please cite the archived software release:
+
+Steele, M. (2026). *POT Rainfall Return-Level Workflow* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25101616
 ## Overview
 
 This workflow takes one NOAA GHCN-Daily station ID and an inclusive date range, validates daily precipitation data, performs threshold diagnostics, defines and declusters peaks over threshold (POT), fits a generalized Pareto distribution (GPD), and produces return-level estimates with 95% uncertainty bands. Version 1 is a frequentist, single-station method using maximum likelihood and a nonparametric bootstrap. Its auditable sequence and stated assumptions are the licensed reference method; the estimator alone is not presented as a novel method.
