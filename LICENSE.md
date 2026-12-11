@@ -1,6 +1,6 @@
 # License Boundary
 
-Copyright © 2026 Joel Steele.
+Copyright © 2026 Joel (Mike) Steele.
 
 ## Non-commercial use
 
