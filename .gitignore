@@ -1,0 +1,7 @@
+output/*
+!output/example/
+output/example/*
+!output/example/.gitkeep
+*.Rhistory
+*.RData
+.Rproj.user/
