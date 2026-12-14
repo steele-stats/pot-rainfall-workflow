@@ -119,6 +119,8 @@ Step 04 computes bootstrap return levels **directly at every plotted return peri
 
 ## Outputs
 
+[View the sample output PDF](output/example/sample_output_from_licensed_code_RRE.pdf)
+
 The main deliverables are:
 
 - `output/example/04_return_level_plot.png`: fitted return-level curve, pointwise 95% bootstrap band, and observed annual maxima using Weibull plotting positions, \((n+1)/r\).
