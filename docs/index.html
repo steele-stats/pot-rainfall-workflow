@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Auditable, reproducible NOAA rainfall extremes analysis: POT declustering, GPD fitting, and return levels with bootstrap uncertainty bands.">
+  <title>POT Rainfall Return-Level Workflow | Joel (Mike) Steele</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="POT Rainfall Workflow home">POT / GPD</a>
+    <nav aria-label="Main navigation">
+      <a href="#method">Method</a>
+      <a href="#outputs">Outputs</a>
+      <a href="#license">License</a>
+      <a class="nav-contact" href="mailto:big.mule964@passinbox.com?subject=Commercial%20license%20inquiry%20%E2%80%94%20POT%20rainfall%20workflow">Licensing contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="meta">VERSION 1.0.0 · SINGLE-STATION · BASE R</p>
+        <h1>Rainfall extremes analysis you can <em>inspect.</em></h1>
+        <p class="lede">An auditable reference workflow from NOAA GHCN-Daily precipitation records to POT/GPD return levels with 95% nonparametric bootstrap confidence bands.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/steele-stats/pot-rainfall-workflow" target="_blank" rel="noopener">Inspect the source code <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://doi.org/10.5281/zenodo.25101616" target="_blank" rel="noopener">Archived release · DOI</a>
+        </div>
+      </div>
+      <aside class="hero-spec" aria-label="Workflow facts">
+        <div><span>Method</span><strong>Frequentist POT / GPD</strong></div>
+        <div><span>Estimation</span><strong>Maximum likelihood</strong></div>
+        <div><span>Uncertainty</span><strong>Nonparametric bootstrap</strong></div>
+        <div><span>Dependencies</span><strong>Base R only</strong></div>
+        <div><span>License boundary</span><strong>Non-commercial public · Paid commercial</strong></div>
+      </aside>
+    </section>
+
+    <section class="statement" aria-label="Summary">
+      <p>Not a claim to a new statistical estimator. A documented, versioned, executable reference sequence—with explicit assumptions and visible stage outputs.</p>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section-heading">
+        <p class="meta">THE WORKFLOW</p>
+        <h2>Four stages. Each boundary inspectable.</h2>
+      </div>
+      <div class="pipeline">
+        <article><span class="step">01</span><h3>Prepare and validate</h3><p>Filters one station and an inclusive date range, checks units and dates, rejects invalid or duplicate observations, and preserves stage-level summaries.</p></article>
+        <article><span class="step">02</span><h3>Diagnose and decluster</h3><p>Applies an explicit wet-day threshold rule, produces mean-residual-life and parameter-stability diagnostics, and retains one peak per cluster.</p></article>
+        <article><span class="step">03</span><h3>Fit and resample</h3><p>Fits the generalized Pareto distribution by maximum likelihood and refits it for each valid bootstrap replicate. Failed fits are reported.</p></article>
+        <article><span class="step">04</span><h3>Estimate return levels</h3><p>Computes return-level curves and pointwise 95% confidence bands directly at the requested return periods, with supporting tables and figures.</p></article>
+      </div>
+    </section>
+
+    <section class="showcase" id="outputs">
+      <div class="showcase-copy">
+        <p class="meta">VISIBLE OUTPUTS</p>
+        <h2>Results designed to be checked, not just opened.</h2>
+        <p>Every stage writes files that can be reviewed without opening serialized R objects. Alongside return-level products, the workflow preserves threshold diagnostics, exceedance and cluster tables, model summaries, and bootstrap accounting.</p>
+        <ul class="checklist">
+          <li>CSV summaries and complete return-level curves</li>
+          <li>Threshold and event-summary diagnostics</li>
+          <li>Observed annual maxima for context</li>
+          <li>Fixed-seed deterministic reference execution</li>
+        </ul>
+        <a class="text-link" href="https://github.com/steele-stats/pot-rainfall-workflow/blob/main/sample_output_from_licensed_code_RRE.pdf" target="_blank" rel="noopener">Open the public sample report ↗</a>
+      </div>
+      <figure class="report-frame">
+        <a href="https://github.com/steele-stats/pot-rainfall-workflow/blob/main/sample_output_from_licensed_code_RRE.pdf" target="_blank" rel="noopener" aria-label="Open the public sample report">
+          <img src="assets/sample-output.png" alt="First page of the public POT rainfall workflow sample report" loading="lazy">
+        </a>
+        <figcaption>Historical Los Angeles prototype report included in the public repository. The README notes only 18 exceedances and treats it as limited prototype evidence, not climatic validation. This is distinct from the packaged simulated example.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section scope-grid" aria-labelledby="scope-title">
+      <div>
+        <p class="meta">SCOPE &amp; LIMITATIONS</p>
+        <h2 id="scope-title">Clear about what v1 does—and does not—establish.</h2>
+      </div>
+      <div class="scope-notes">
+        <p>Version 1 models one stationary station record. It does not provide spatial pooling, covariates, climate trends, seasonality modeling, or automated threshold selection.</p>
+        <p>The 95% bands are frequentist bootstrap confidence intervals holding the threshold and fitted event rate fixed. They are not Bayesian credible intervals and do not include every source of model uncertainty.</p>
+        <p>Return levels are model-based quantiles, not deterministic forecasts or guarantees of engineering safety. Long-return-period estimates and small tail samples require caution.</p>
+      </div>
+    </section>
+
+    <section class="data-note" aria-labelledby="data-title">
+      <div><p class="meta">SIMULATED TEST DATA VS. REAL NOAA DATA</p><h2 id="data-title">Two different runs should not be confused.</h2></div>
+      <div><p><strong>The repository’s packaged example</strong> uses simulated data (<code>SIM00000001</code>) and is labeled accordingly.</p><p><strong>A separate user-supplied NOAA CSV</strong> is real observational input when downloaded from NOAA in metric units. Results from that run can be presented as a real-station analysis, subject to the stated model assumptions and limitations. Raw NOAA data is not bundled in the public repository.</p></div>
+    </section>
+
+    <section class="license-section" id="license">
+      <div class="license-copy">
+        <p class="meta">LICENSING</p>
+        <h2>Free to inspect. Clear permission to use.</h2>
+        <p>Reference documentation and source code are available for qualifying non-commercial use under CC BY-NC-SA 4.0. Commercial use requires a separate written agreement.</p>
+        <div class="license-types">
+          <div><h3>Non-commercial</h3><p>Academic, personal, and other qualifying non-commercial use under the repository license, subject to its terms.</p></div>
+          <div><h3>Commercial</h3><p>Internal for-profit use, paid consulting, or integration into a product or service—scoped and priced by use.</p></div>
+        </div>
+      </div>
+      <div class="contact-panel">
+        <p class="meta">REQUEST A COMMERCIAL LICENSE</p>
+        <h3>Tell me how you intend to use it.</h3>
+        <p>For a scoped quote, include your organization, intended use, approximate users and stations, and whether support or modification is needed.</p>
+        <a class="button primary-orange" href="mailto:big.mule964@passinbox.com?subject=Commercial%20license%20inquiry%20%E2%80%94%20POT%20rainfall%20workflow">Email licensing contact</a>
+        <a class="email-text" href="mailto:big.mule964@passinbox.com">big.mule964@passinbox.com</a>
+        <p class="fine-print">A public non-commercial license is a legal boundary, not a technical restriction. No commercial rights are granted unless a written agreement is executed.</p>
+      </div>
+    </section>
+
+    <section class="faq section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you run it</h2>
+      <details><summary>What do I need to run the workflow?</summary><p>R 4.1 or newer and Rscript. The workflow uses base R only; no package installation, API token, or network access is needed for the packaged example.</p></details>
+      <details><summary>Can I use my own NOAA download?</summary><p>Yes. Supply a local CSV with STATION, DATE, and PRCP columns, downloaded in metric units. Configure a real NOAA station ID and its corresponding inclusive date range. Missing dates are not automatically treated as zero-rain days.</p></details>
+      <details><summary>Is this validated for engineering design?</summary><p>No. Successful software execution is not professional certification or validation for a particular design, insurance, or regulatory decision. Review data quality, diagnostics, assumptions, and extrapolation for your application.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>POT Rainfall Return-Level Workflow</strong><p>Joel (Mike) Steele · Version 1.0.0</p></div>
+    <div class="footer-links"><a href="https://github.com/steele-stats/pot-rainfall-workflow">GitHub</a><a href="https://doi.org/10.5281/zenodo.25101616">Zenodo DOI</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></div>
+    <p class="citation">Cite the archived software: Steele, M. (2026). POT Rainfall Return-Level Workflow (Version 1.0.0) [Computer software]. Zenodo.</p>
+  </footer>
+</body>
+</html>
